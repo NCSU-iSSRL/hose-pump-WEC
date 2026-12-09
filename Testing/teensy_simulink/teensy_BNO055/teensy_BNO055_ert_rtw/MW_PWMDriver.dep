@@ -1,0 +1,6 @@
+MW_PWMDriver.o: \
+ C:/ProgramData/MATLAB/SupportPackages/R2024b/toolbox/target/supportpackages/arduinobase/src/MW_PWMDriver.c \
+ C:/ProgramData/MATLAB/SupportPackages/R2024b/toolbox/target/supportpackages/arduinobase/include/MW_PWMDriver.h \
+ C:/Users/cmmcguir/ONEDRI~1/iSSRL/Research/VARIAB~1/Testing/TEENSY~1/TE98E7~1/teensy_BNO055_ert_rtw/rtwtypes.h
+C:/ProgramData/MATLAB/SupportPackages/R2024b/toolbox/target/supportpackages/arduinobase/include/MW_PWMDriver.h:
+C:/Users/cmmcguir/ONEDRI~1/iSSRL/Research/VARIAB~1/Testing/TEENSY~1/TE98E7~1/teensy_BNO055_ert_rtw/rtwtypes.h:
