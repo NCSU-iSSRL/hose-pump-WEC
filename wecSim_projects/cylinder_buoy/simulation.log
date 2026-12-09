@@ -7,27 +7,28 @@ Initializing the Simulation Class...
 	Case Dir: C:\Users\Carson\OneDrive - North Carolina State University\iSSRL\Research\variable-stiffness-WEC\wecSim_projects\cylinder_buoy 
 
 	 location undefined, set halfway between follower.location and base.location 
-Elapsed time is 0.126844 seconds.
+Elapsed time is 0.185014 seconds.
 
 WEC-Sim Pre-processing ...   
-Elapsed time is 0.070509 seconds.
+Elapsed time is 0.092614 seconds.
 
 WEC-Sim Simulation Settings:
 	Start Time                     (sec) = 0
-	End Time                       (sec) = 500
+	End Time                       (sec) = 300
 	Time Step Size                 (sec) = 0.005
 	Ramp Function Time             (sec) = 90
-	 Number of Time Steps     = 100000 
+	Convolution Integral Interval  (sec) = 4
+	 Number of Time Steps     = 60000 
 
 Wave Environment: 
-	Wave Type                            = Regular Waves (Constant Hydrodynamic Coefficients)
-	Wave Height, height (m)                   = 0.5
-	Wave Period, period (sec)                 = 6.5
+	Wave Type                            = Regular Waves (Convolution Integral Calculation)
+	Wave Height, height (m)                   = 1
+	Wave Period, period (sec)                 = 4.5
 
 List of Body: Number of Bodies = 1 
 
 	***** Body Number 1, Name: body1 *****
-	Body CG                          (m) = [-0,0,-3]
+	Body CG                          (m) = [-0,-0,-4]
 	Body Mass                       (kg) = 9455 
 	Body Moments of Inertia       (kgm2) = [55143,55143,2250]
 	Body Products of Inertia      (kgm2) = [0,0,0]
@@ -35,8 +36,8 @@ List of Body: Number of Bodies = 1
 List of PTO(s): Number of PTOs = 1 
 
 	***** PTO Name: PTO1 *****
-	PTO Stiffness           (N/m;Nm/rad) = 15000
-	PTO Damping           (Ns/m;Nsm/rad) = 500
+	PTO Stiffness           (N/m;Nm/rad) = 0
+	PTO Damping           (Ns/m;Nsm/rad) = 30
 
 List of Constraint(s): Number of Constraints = 2 
 
@@ -45,9 +46,14 @@ List of Constraint(s): Number of Constraints = 2
 	***** Constraint Name: Constraint2 *****
 
 
-Simulating the WEC device defined in the SimMechanics model C:\Users\Carson\OneDrive - North Carolina State University\iSSRL\Research\variable-stiffness-WEC\wecSim_projects\cylinder_buoy\cylinder_buoy_1D_sim.slx...   
-Elapsed time is 0.023445 seconds.
-Elapsed time is 21.149390 seconds.
+Simulating the WEC device defined in the SimMechanics model C:\Users\Carson\OneDrive - North Carolina State University\iSSRL\Research\variable-stiffness-WEC\wecSim_projects\cylinder_buoy\cylinder_buoy_1D_HP_TG_sim.slx...   
+Elapsed time is 0.022744 seconds.
+[Warning: Division by zero occurred. Quotient was saturated. This originated from '<a href="matlab:open_and_hilite_hyperlink ('cylinder_buoy_1D_HP_TG_sim/hose_pump_turbine_v4/Divide6','error')">cylinder_buoy_1D_HP_TG_sim/hose_pump_turbine_v4/Divide6</a>'
+Suggested Actions:
+    •  - <a href="matlab:Simulink.SuppressedDiagnostic({'cylinder_buoy_1D_HP_TG_sim/hose_pump_turbine_v4/Divide6'},'SimulinkFixedPoint:util:fxpDivisionByZero');">Suppress</a>
+] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('wecSim', 'C:\Users\Carson\OneDrive - North Carolina State University\iSSRL\Research\WEC-Sim-6.1.2-SourceOnly\source\wecSim.m', 43)" style="font-weight:bold">wecSim</a> (<a href="matlab: opentoline('C:\Users\Carson\OneDrive - North Carolina State University\iSSRL\Research\WEC-Sim-6.1.2-SourceOnly\source\wecSim.m',43,0)">line 43</a>)] 
+Elapsed time is 20.424383 seconds.
 
 Post-processing and saving...   
-Elapsed time is 0.063024 seconds.
+Elapsed time is 0.360619 seconds.

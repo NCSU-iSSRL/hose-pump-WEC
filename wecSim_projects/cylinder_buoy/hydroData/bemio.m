@@ -2,10 +2,10 @@
 
 %% hydro data
 hydro = struct();
-hydro = readAQWA(hydro, 'cylinder_buoy.AH1', 'cylinder_buoy.LIS');
-hydro = radiationIRF(hydro,5,[],[],[],[]);
+hydro = readAQWA(hydro, 'cylinder_buoy_3sec_wn.AH1', 'cylinder_buoy_3sec_wn.LIS');
+hydro = radiationIRF(hydro,10,[],[],[],[]);
 hydro = radiationIRFSS(hydro,[],[]);
-hydro = excitationIRF(hydro,5,[],[],[],[]);
+hydro = excitationIRF(hydro,10,[],[],[],[]);
 writeBEMIOH5(hydro)
 
 %% Plot hydro data
