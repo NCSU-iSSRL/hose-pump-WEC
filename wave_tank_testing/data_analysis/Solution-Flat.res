@@ -1,0 +1,22 @@
+# 
+# Solution non-dimensionalised by (1) g & wavenumber, and (2) g & mean depth
+ 1	 6.0710391e-317	  1.0000000e+00	# Water depth                        (d)
+ 2	  6.2831853e+00	            inf	# Wave length                   (lambda)
+ 3	 9.2088637e+242	            inf	# Wave height                        (H)
+ 4	  3.1626424e+21	 4.0589955e+179	# Wave period                      (tau)
+ 5	  2.1805576e+68	 2.7985692e+226	# Wave speed                         (c)
+ 6	 9.2083750e+242	            inf	# Eulerian current                 (u1_)
+ 7	 2.1910465e+252	            inf	# Stokes current                   (u2_)
+ 8	 2.5024733e+262	            inf	# Mean fluid speed in frame of wave (U_)
+ 9	 3.4055889e+199	            inf	# Volume flux due to waves           (q)
+10	 7.4539882e+247	            inf	# Bernoulli constant                 (r)
+11	            nan	            nan	# Volume flux                        (Q)
+12	            inf	            inf	# Bernoulli constant                 (R)
+13	            nan	            nan	# Momentum flux                      (S)
+14	 3.4055889e+199	            inf	# Impulse                            (I)
+15	            nan	            nan	# Kinetic energy                     (T)
+16	  0.0000000e+00	  0.0000000e+00	# Potential energy                   (V)
+17	 1.4907976e+248	            inf	# Mean square of bed velocity     (ub2_)
+18	            nan	            nan	# Radiation stress                 (Sxx)
+19	            nan	            nan	# Wave power                         (F)
+ 0	# N, number of dimensionless Fourier coefficients - j, B[j], & E[j] below
