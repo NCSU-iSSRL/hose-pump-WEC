@@ -1,10 +1,26 @@
 % given a regulator setting, find the best wave period
-clear;clc;
-%waveHeights = 0.25:0.5:3.25;
-waveHeights = linspace(0.25, 3.5, 10);
-%wavePeriods = 2:0.5:8;
-wavePeriods = linspace(2.5, 10, 10);
-regulator_set_pressure_PSI_in = 9;
+clear all;clc;
+
+% From historical data (USA CDIP buoys), the Pareto-like frontier defining
+%   typical max. wave height vs. wave period follows an approximately linear
+%   form as H = 1.2032*T - 2.2521
+%   or quadratic form as H = 0.1023*T^2 + 0.0318*T + 0.0501
+% So, any wave conditions above this line (wave height above line for a
+%   given wave period) need not be simulated.
+% See C:\Users\cmmcguir\OneDrive - North Carolina State
+%   University\iSSRL\Research\variable-stiffness-WEC\Source\Scripts\find_wave_period_height_Pareto.m
+%
+% The NREL Marine Energy Atlas specifies simulation matrices with bins:
+%   Sig. wave height: 0.25m to 9.75m center values with 0.5m bins
+%   Energy period: 0.5s to 20.5s center values with 1s bins
+
+%waveHeights = linspace(0.1, 8, 12);
+%wavePeriods = linspace(1.75, 10, 12);
+% waveHeights = 0.25:0.5:9.75; % NREL
+% wavePeriods = 0.5:1:20.5; % NREL
+waveHeights = 1;
+wavePeriods = linspace(3, 7, 10);
+regulator_set_pressure_PSI_in = [7 9];
 %regulator_set_pressure_PSI_in = 9;
 %regulator_set_pressure_PSI_in = 10:5:50;
 powerMatrix = nan(length(waveHeights), length(wavePeriods), length(regulator_set_pressure_PSI_in));
@@ -59,7 +75,7 @@ end
 
 if saveLargeData
     filename = sprintf('%s\\P3_1m_ACV_sim_sweep_full_%s.mat', dataSaveFolder, runTimeStamp);
-    save(filename, "results", "simData", '-v7.3');
+    save(filename, "results", "simData", '-v7');
 end
 
 %% plot

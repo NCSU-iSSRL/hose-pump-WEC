@@ -69,7 +69,7 @@ end
 
 if saveLargeData
     filename = sprintf('%s\\P3_1m_TG_sim_sweep_full_%s.mat', dataSaveFolder, runTimeStamp);
-    save(filename, "results", "simData", '-v7.3');
+    save(filename, "results", "simData", '-v7');
 end
 
 %% plot

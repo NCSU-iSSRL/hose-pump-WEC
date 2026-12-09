@@ -14,13 +14,14 @@ clear all;clc;
 %   Sig. wave height: 0.25m to 9.75m center values with 0.5m bins
 %   Energy period: 0.5s to 20.5s center values with 1s bins
 
-waveHeights = linspace(0.1, 8, 12);
-wavePeriods = linspace(1.75, 10, 12);
+%waveHeights = linspace(0.1, 8, 12);
+%wavePeriods = linspace(1.75, 10, 12);
 % waveHeights = 0.25:0.5:9.75; % NREL
 % wavePeriods = 0.5:1:20.5; % NREL
-%waveHeights = 2;
+waveHeights = 1;
+wavePeriods = linspace(3, 7, 30);
 %wavePeriods = 6;
-gear_ratio_in = 11;
+gear_ratio_in = [6 8 10];
 powerMatrix = nan(length(waveHeights), length(wavePeriods), length(gear_ratio_in));
 results = [];
 simData = {};
@@ -85,7 +86,7 @@ end
 
 if saveLargeData
     filename = sprintf('%s\\P3_1m_TG_sim_sweep_full_%s.mat', dataSaveFolder, runTimeStamp);
-    save(filename, "results", "simData", '-v7.3');
+    save(filename, "results", "simData", '-v7');
 end
 
 %% plot
@@ -164,12 +165,16 @@ for gearRatio = gear_ratio_in
     figNum = figNum + 1;
 end
 
-
+waveCondFrontierH = @(T) 0.1023*T.^2 + 0.0318*T + 0.0501 + 0.25;
+T = linspace(min(wavePeriods), max(wavePeriods), 100);
 
 figure(6)
 clf
 subplot(2,2,1)
 contourf(wavePeriods, waveHeights, max(powerMatrix, [], 3), 20)
+hold on
+axis manual
+plot(T, waveCondFrontierH(T), 'r')
 xlabel('Wave period (s)')
 ylabel('Wave height (m)')
 c = colorbar;
@@ -178,29 +183,39 @@ clim([0 cBarMaxPower])
 
 subplot(2,2,2)
 contourf(wavePeriods, waveHeights, bestImpedanceChoice, length(gear_ratio_in) -1)
+hold on
+axis manual
+plot(T, waveCondFrontierH(T), 'r')
 xlabel('Wave period (s)')
 ylabel('Wave height (m)')
 c = colorbar;
 c.Label.String = 'Best choice gear ratio, G';
+clim([min(gear_ratio_in) max(gear_ratio_in)])
 
 subplot(2,2,3)
 percentImprovMin = (max(powerMatrix, [], 3) - powerMatrix(:,:,1)) ./ powerMatrix(:,:,1) .* 100;
-percentImprovMin(percentImprovMin > 200) = 200;
+%percentImprovMin(percentImprovMin > 200) = 200;
 contourf(wavePeriods, waveHeights, percentImprovMin)
+hold on
+axis manual
+plot(T, waveCondFrontierH(T), 'r')
 xlabel('Wave period (s)')
 ylabel('Wave height (m)')
 c = colorbar;
 c.Label.String = '% improvement over lowest static G';
-clim([0 200])
+%clim([0 200])
 
 subplot(2,2,4)
 percentImprovMax = (max(powerMatrix, [], 3) - powerMatrix(:,:,end)) ./ powerMatrix(:,:,end) .* 100;
-percentImprovMax(percentImprovMax > 200) = 200;
+%percentImprovMax(percentImprovMax > 200) = 200;
 contourf(wavePeriods, waveHeights, percentImprovMax)
+hold on
+axis manual
+plot(T, waveCondFrontierH(T), 'r')
 xlabel('Wave period (s)')
 ylabel('Wave height (m)')
 c = colorbar;
 c.Label.String = '% improvement over highest static G';
-clim([0 200])
+%clim([0 30])
 
 sgtitle('Power comparison contours')

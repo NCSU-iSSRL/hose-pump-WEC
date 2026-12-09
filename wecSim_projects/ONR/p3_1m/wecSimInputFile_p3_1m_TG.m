@@ -6,7 +6,7 @@ if ~exist("simSweep", "var")
     simSweep = 0;
 end
 if ~simSweep
-    simu.explorer = 'off';                   % Turn SimMechanics Explorer (on/off)
+    simu.explorer = 'on';                   % Turn SimMechanics Explorer (on/off)
     simu.endTime = 300;                               % Simulation End Time [s]
 else
     simu.explorer = 'off';                   % Turn SimMechanics Explorer (on/off)

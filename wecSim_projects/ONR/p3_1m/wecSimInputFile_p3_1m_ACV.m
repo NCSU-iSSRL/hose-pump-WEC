@@ -7,15 +7,15 @@ if ~exist("simSweep", "var")
 end
 if ~simSweep
     simu.explorer = 'on';                   % Turn SimMechanics Explorer (on/off)
-    simu.endTime = 60;                               % Simulation End Time [s]
+    simu.endTime = 30;                               % Simulation End Time [s]
 else
     simu.explorer = 'off';                   % Turn SimMechanics Explorer (on/off)
-    simu.endTime = 90;                               % Simulation End Time [s]
+    simu.endTime = 180;                               % Simulation End Time [s]
 end
 simu.startTime = 0;                             % Simulation Start Time [s]
 simu.rampTime = 15;                         	% Wave Ramp Time [s]
-power_avg_start_time = 30; % time to start measuring average power (start after wave ramp-up)
-simu.dt = 0.01;                                  % Simulation time-step [s]
+power_avg_start_time = 60; % time to start measuring average power (start after wave ramp-up)
+simu.dt = 0.02;                                  % Simulation time-step [s]
 simu.domainSize = 2;
 simu.solver = 'ode1be'; % ode1be hose-pump flowrate values match closest to experiment (ode4 also matches with very small simu.dt), integrator errors with obe1be
 %simu.solver = 'ode4'; % noisy signal in ACV with ode4
@@ -48,9 +48,10 @@ body(1).geometryFile = 'geometry/plunger3_1m.stl';    % Geometry File
 % --> set mass at 142.7 kg
 % find radii of gyration^2 by setting solidworks model mass to 1kg
 % (pay attention to solidworks MOI output coordinate system)
-body(1).mass = 142.65;
+body(1).mass = 300;%142.65;
 body(1).inertia = body(1).mass * [0.141 0.141 0.1006];  % Moment of Inertia [kg*m^2]   
-body(1).initial.displacement = [0 0 -4];
+%body(1).initial.displacement = [0 0 -3.25]; % for m = 142.65
+body(1).initial.displacement = [0 0 -1.8]; % for m = 300
 body(1).nonlinearHydro = 2;
 
 body.quadDrag.area = [0.0771 0.0771 pi/4*(0.305^2) 0 0.041 0] * 3.2808399^2;
@@ -59,10 +60,11 @@ body.quadDrag.cd = [1 1 1 0 1 0];
 
 %% Hose pump parameters
 %HP_max_stretch = 3.8583/100;
-%HP_unstretched_length = 10; % m
-HP_unstretched_length = 6; % m
+HP_unstretched_length = 10; % m
+%HP_unstretched_length = 6; % m
 HP_unstretched_radius = 0.06;
-HP_unstretched_fiber_angle = 1.1; % rad
+HP_unstretched_fiber_angle = 0.85; % rad
+%HP_unstretched_fiber_angle = 1.1; % rad
 R_inlet = 0.02; % m, inlet tube radius
 mu = 0.001; %Pa*s
 L_inlet = 0.1; %m, inlet tube length

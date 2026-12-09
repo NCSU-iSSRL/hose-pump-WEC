@@ -7,10 +7,10 @@ Initializing the Simulation Class...
 	Case Dir: C:\Users\cmmcguir\OneDrive - North Carolina State University\iSSRL\Research\variable-stiffness-WEC\wecSim_projects\ONR\p3_1m 
 
 	 location undefined, set halfway between follower.location and base.location 
-Elapsed time is 0.141999 seconds.
+Elapsed time is 0.086917 seconds.
 
 WEC-Sim Pre-processing ...   
-Elapsed time is 0.161798 seconds.
+Elapsed time is 0.146882 seconds.
 
 WEC-Sim Simulation Settings:
 	Start Time                     (sec) = 0
@@ -47,8 +47,8 @@ List of Constraint(s): Number of Constraints = 2
 
 
 Simulating the WEC device defined in the SimMechanics model C:\Users\cmmcguir\OneDrive - North Carolina State University\iSSRL\Research\variable-stiffness-WEC\wecSim_projects\ONR\p3_1m\plunger3_1m_TG.slx...   
-Elapsed time is 0.032346 seconds.
-Elapsed time is 16.429305 seconds.
+Elapsed time is 0.013488 seconds.
+Elapsed time is 14.640192 seconds.
 
 Post-processing and saving...   
-Elapsed time is 0.069898 seconds.
+Elapsed time is 0.036235 seconds.
