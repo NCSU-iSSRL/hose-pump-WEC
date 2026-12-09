@@ -1,4 +1,4 @@
-function [capacityFactors, buoyUptimeRatio] = historical_wave_timeseries_sim_calc(simDataFile, historicalDataFile, persistentLoad, manualHydImpedance, drawPlots)
+function [capacityFactors, buoyUptimeRatio, bestStaticImpedanceChoice, avgLifetimeEfficiency] = historical_wave_timeseries_sim_calc(simDataFile, historicalDataFile, persistentLoad, manualHydImpedance, drawPlots, refLength, doBatterySim)
 
 %drawPlots = 0;
 
@@ -10,7 +10,7 @@ load(simDataFile)
 
 if ~exist("PTO_capacity_W", 'var') % early sim runs did not save this variable, check that the value is correct from "wecSimInputScript" var
     PTO_capacity_W = 1000;
-    disp('Ensure that PTO_capacity_W is set to the correct value.')
+    warning('Ensure that PTO_capacity_W is set to the correct value.')
 end
 
 if exist("regulator_set_pressure_PSI_in", 'var')
@@ -40,6 +40,7 @@ end
 
 bestImpedanceChoice = pto_setting(bestImpedanceChoice);
 
+powerMatrix(isnan(powerMatrix)) = 0;
 maxPowerMatrix = max(powerMatrix, [], 3);
 
 % calc instant power trace for each regulator/ACV set cracking pressure
@@ -53,16 +54,17 @@ for q = 1:length(pto_setting)
     %plot(time_dt, instantPowerTraces(1,:,q), 'DisplayName', sprintf('ACV - %.1f PSI', pto_setting(q)))
 
     capacityFactor = mean(powerTrace(~isnan(powerTrace))) / PTO_capacity_W;
-    capacityFactorResults(q,:) = [pto_setting(q), capacityFactor, capacityFactor * PTO_capacity_W];
+    capacityFactorResults(q,:) = [pto_setting(q), capacityFactor, mean(powerTrace(~isnan(powerTrace)))];
 end
-[~, bestStaticImpedanceChoiceInd] = max(capacityFactorResults(:,2));
+[~, bestStaticImpedanceChoiceInd] = max(capacityFactorResults(:,3));
+bestStaticImpedanceChoice = pto_setting(bestStaticImpedanceChoiceInd);
 
 % calc instant power trace from maxPowerMatrix and interpolate hydraulic
 %   impedance settings
 maxPowerTrace = interp2(wavePeriods, waveHeights, maxPowerMatrix, waveAvgPeriod, sigWaveHeight);
 
 maxCapacityFactor = mean(maxPowerTrace(~isnan(maxPowerTrace))) / PTO_capacity_W;
-capacityFactorResults(end,:) = [999, maxCapacityFactor, maxCapacityFactor * PTO_capacity_W];
+capacityFactorResults(end,:) = [999, maxCapacityFactor, mean(maxPowerTrace(~isnan(maxPowerTrace)))];
 
 bestImpedanceTrace = interp2(wavePeriods, waveHeights, bestImpedanceChoice, waveAvgPeriod, sigWaveHeight);
 
@@ -78,22 +80,24 @@ batteryChargeHist(1,:) = batteryMaxCharge;
 
 % persistentLoad = 70; % W
 
-for q = 2:length(powerHist)
+if doBatterySim
+    for q = 2:length(powerHist)
+        
+        dt_step = seconds(time_dt(q) - time_dt(q-1));
+        dt_step(dt_step > 3600*24) = 0; % data missing for more than one day, do not drain battery
     
-    dt_step = seconds(time_dt(q) - time_dt(q-1));
-    dt_step(dt_step > 3600*24) = 0; % data missing for more than one day, do not drain battery
-
-    if isnan(powerHist(q,1))
-        batteryCharge = batteryChargeHist(q-1, :) - persistentLoad*dt_step;
-    else
-        batteryCharge = batteryChargeHist(q-1, :) + (powerHist(q, :) - persistentLoad)*dt_step;
+        if isnan(powerHist(q,1))
+            batteryCharge = batteryChargeHist(q-1, :) - persistentLoad*dt_step;
+        else
+            batteryCharge = batteryChargeHist(q-1, :) + (powerHist(q, :) - persistentLoad)*dt_step;
+        end
+    
+        batteryChargeHist(q, :) = max(min(batteryCharge, batteryMaxCharge*[1 1 1]), [0 0 0]);
+    
+        % if isnan(powerHist(q,1)) && batteryChargeHist(q , 1) > batteryChargeHist(q-1, 1)
+        %     a = 1;
+        % end
     end
-
-    batteryChargeHist(q, :) = max(min(batteryCharge, batteryMaxCharge*[1 1 1]), [0 0 0]);
-
-    % if isnan(powerHist(q,1)) && batteryChargeHist(q , 1) > batteryChargeHist(q-1, 1)
-    %     a = 1;
-    % end
 end
 
 if drawPlots
@@ -112,6 +116,7 @@ if drawPlots
     grid on
     ylabel('T_a (s)')
     set(gca,'xticklabel',[])
+    yyaxis left
     
     ax12 = subplot(4,1,2);
     hold on
@@ -153,3 +158,12 @@ end
 buoyUptimeRatio = sum(batteryChargeHist > 0) / length(batteryChargeHist); % [non adaptive, adaptive]
 
 capacityFactors = capacityFactorResults([manualHydImpedanceInd, bestStaticImpedanceChoiceInd, length(capacityFactorResults)], :);
+
+% calculate average efficiency over lifetime of data
+availablePowerInstant = 1025*9.81^2/64/pi * sigWaveHeight.^2 .* waveAvgPeriod * refLength;
+avgLifetimeEfficiency = nan(3, 1);
+for q = 1:3
+    inds = ~isnan(powerHist(:,q));
+    efficiencyInstant = powerHist(inds,q) ./ availablePowerInstant(inds);
+    avgLifetimeEfficiency(q) = mean(efficiencyInstant);
+end
