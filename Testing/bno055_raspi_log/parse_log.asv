@@ -1,0 +1,72 @@
+clear; clc;
+fid = fopen("height_100mm_period_1.5s_001.txt");
+out = [];
+
+while ~feof(fid)
+    str = fgetl(fid);
+    strs = strsplit(str, {':'});
+    
+    switch strs{1}
+        case 'Time'
+            strs2 = strsplit(str, {':', ' '});
+            nums = str2double(strs2);
+            nums(isnan(nums)) = [];
+            out.Time(end+1, 1) = nums/1000;
+
+        case 'Lin. acc. X'
+            strs2 = strsplit(str, {':', ' '});
+            nums = str2double(strs2);
+            nums(isnan(nums)) = [];
+            out.linearAcc(end+1, 1:3) = nums;
+
+        case 'Euler X'
+            strs2 = strsplit(str, {':', ' '});
+            nums = str2double(strs2);
+            nums(isnan(nums)) = [];
+            out.euler(end+1, 1:3) = nums;
+            
+        case 'Flowrate'
+            strs2 = strsplit(str, {':', ' '});
+            nums = str2double(strs2);
+            nums(isnan(nums)) = [];
+            out(end, 8) = nums;
+
+        case 'Acc. Press.'
+            strs2 = strsplit(str, {':', ' '});
+            nums = str2double(strs2);
+            nums(isnan(nums)) = [];
+            out(end, 9) = nums;
+    end
+end
+
+fclose(fid);
+
+%%
+figure(1)
+clf
+hold on
+grid on
+movMeanN = 5;
+plot(out(:,1), movmean(out(:,2), movMeanN), 'DisplayName', 'Linear acc. X')
+plot(out(:,1), movmean(out(:,3), movMeanN), 'DisplayName', 'Linear acc. Y')
+plot(out(:,1), movmean(out(:,4), movMeanN), 'DisplayName', 'Linear acc. Z')
+xlabel('Time (s)')
+ylabel('Acceleration (m/s2)')
+legend()
+
+figure(2)
+clf
+hold on
+grid on
+plot(out(:,1), movmean(out(:,5), movMeanN), 'DisplayName', 'Euler X')
+plot(out(:,1), movmean(out(:,6), movMeanN), 'DisplayName', 'Euler Y')
+plot(out(:,1), movmean(out(:,7), movMeanN), 'DisplayName', 'Euler Z')
+xlabel('Time (s)')
+ylabel('Body orientation angles (deg)')
+legend()
+
+figure(3)
+clf
+hold on
+grid on
+plot(out(:,1), )
